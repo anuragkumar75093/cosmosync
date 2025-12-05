@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"./>
+  <title>CosmoSync</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sriracha&family=Yatra+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css" />
+<style>
+  
+</style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <header>
+    <div class="logo">COSMOSYNC</div>
+    <nav>
+      <a href="#" class="active">HOME</a>
+      <a href="./About us.html">ABOUT US</a>
+
+      <a href="./login.html">LOGIN</a>
+      <a href="./contact us.html">CONTACT US</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <div class="left">
+      <h1><strong>WELCOME TO THE VERSE OF<br> COSMOS AND MYSTERY</strong></h1>
+      <p>
+        Let's get you started on this amazing journey of CosmoSync, where<br>
+        you can explore all kinds of research, theories, space discoveries, and<br>
+        much, much more — the most convenient place to calm your curiosity<br>
+        about space and find the data for your projects and research. 
+      </p>
+      <div class="get-started-btn">
+        <a href="./signup.html">Get Started →</a>
+      </div>
+    </div>
+
+    <div class="right">
+      <button class="arrow-btn" id="upBtn">&#8593;</button>
+      <div class="card-set">
+        <a target="_self" class="card" href="./page1/space-intro.html" target="_blank" rel="noopener noreferrer">
+          <img src="outer-space.png" alt="Outer Space">
+          <div class="text">
+            <h3>SPACE</h3>
+            <p><strong>A canvas of stars where time folds,<br>and mysteries of the cosmos unfold......</strong></p>
+          </div>
+        </a>
+        <a target="_self" class="card middle-card" href="./page2/space-time complex intro.html" target="_blank" rel="noopener noreferrer">
+          <img src="space-time-complex.png" alt="Space Time Complex">
+          <div class="text">
+            <h3>SPACE TIME COMPLEX</h3>
+            <p><strong>Where gravity bends light,and time dances<br> with space in cosmic harmony.</strong></p>
+          </div>
+        </a>
+        <a target="_self" class="card" href="./page3/time-intro.html" target="_blank" rel="noopener noreferrer">
+          <img src="time.png" alt="Time">
+          <div class="text">
+            <h3>TIME</h3>
+            <p><strong>A river that never stops flowing,<br>shaping existence, memory, and destiny...</strong></p>
+          </div>
+        </a>
+       <a target="_self" class="card" href="./page4/wonder of space.html" target="_blank" rel="noopener noreferrer">
+          <img src="wonders-of-space.png" alt="Wonders of Space">
+          <div class="text">
+            <h3>WONDERS OF SPACE</h3>
+            <p><strong>Beyond every star lies a secret,<br> and beyond every secret, a new beginning....</strong></p>
+          </div>
+        </a>
+       <a target="_self" class="card middle-card" href="./page5/theories and validation.html" target="_blank" rel="noopener noreferrer">
+          <img src="theory.png" alt="Theories" />
+          <div class="text">
+            <h3>THEORIES AND VALIDATION</h3>
+            <p><strong>From imagination to observation-<br>unveiling the secrets of the cosmos....</strong></p>
+          </div>
+        </a>
+        <a target="_self" class="card" href="./page6/research and scientists.html" target="_blank" rel="noopener noreferrer">
+          <img src="research.png" alt="Research" />
+          <div class="text">
+            <h3>RESEARCH AND SCIENTISTS</h3>
+            <p><strong>Pioneers of space — where curiosity<br> and discovery reshape our understanding....</strong></p>
+          </div>
+        </a>
+      </div>
+      <button class="arrow-btn" id="downBtn">&#8595;</button>
+    </div>
+  </div>
+
+  <script>
+    const cardSet = document.querySelector('.card-set');
+    const cards = document.querySelectorAll('.card');
+    const upBtn = document.getElementById('upBtn');
+    const downBtn = document.getElementById('downBtn');
+    const rightSection = document.querySelector('.right');
+
+    const cardsPerSet = 3;
+    const cardHeight = cards.length ? cards[0].offsetHeight + 10 : 0;
+    const totalCards = cards.length;
+    const totalSets = Math.ceil(totalCards / cardsPerSet);
+    let currentSet = 0;
+
+    function updateCardStyles() {
+      cards.forEach(card => card.classList.remove('middle-card'));
+      const setStart = currentSet * cardsPerSet;
+      const middleIndex = Math.min(setStart + Math.floor(cardsPerSet / 2), totalCards - 1);
+      cards[middleIndex].classList.add('middle-card');
+    }
+
+    function scrollToSet(setIndex) {
+      currentSet = Math.max(0, Math.min(setIndex, totalSets - 1));
+      cardSet.style.transform = `translateY(-${currentSet * cardsPerSet * cardHeight}px)`;
+      updateCardStyles();
+    }
+
+    function scrollUp() {
+      scrollToSet(currentSet - 1);
+    }
+
+    function scrollDown() {
+      scrollToSet(currentSet + 1);
+    }
+
+    function wheelScroll(e) {
+      if (e.deltaY > 0) scrollDown();
+      else scrollUp();
+    }
+
+    function keyScroll(e) {
+      if (e.key === 'ArrowDown') scrollDown();
+      else if (e.key === 'ArrowUp') scrollUp();
+    }
+
+    function enableDynamicScroll() {
+      upBtn.style.display = 'block';
+      downBtn.style.display = 'block';
+      scrollToSet(currentSet);
+      downBtn.addEventListener('click', scrollDown);
+      upBtn.addEventListener('click', scrollUp);
+      rightSection.addEventListener('wheel', wheelScroll);
+      document.addEventListener('keydown', keyScroll);
+    }
+
+    function disableDynamicScroll() {
+      cardSet.style.transform = 'translateY(0)';
+      cards.forEach(card => card.classList.remove('middle-card'));
+      upBtn.style.display = 'none';
+      downBtn.style.display = 'none';
+      downBtn.removeEventListener('click', scrollDown);
+      upBtn.removeEventListener('click', scrollUp);
+      rightSection.removeEventListener('wheel', wheelScroll);
+      document.removeEventListener('keydown', keyScroll);
+    }
+
+    function checkViewport() {
+      if (window.innerWidth >= 768) {
+        enableDynamicScroll();
+      } else {
+        disableDynamicScroll();
+      }
+    }
+
+    window.addEventListener('resize', checkViewport);
+    window.addEventListener('load', checkViewport);
+  </script>
+</body>
+</html>

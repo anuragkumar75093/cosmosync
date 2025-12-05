@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CosmoSync | Space Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="space-blog.css">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">COSMOSYNC</div>
+    <nav>
+      <a href="../../index.html">HOME</a>
+      <a href="../../About us.html">ABOUT US</a>
+      <a href="../../login.html">LOGIN</a>
+      <a href="../../contact us.html">CONTACT US</a>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>CosmoSync Blog</h1>
+      <p>Share your thoughts, theories, and discoveries about space.</p>
+    </div>
+
+    <!-- Write a Blog Button -->
+    <div class="write-btn-container">
+      <button class="write-btn" onclick="openForm()">✍ Write a Blog</button>
+    </div>
+
+    <!-- Blog Form Modal -->
+    <div id="blogForm" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeForm()">&times;</span>
+        <h2>Write Your Blog</h2>
+        <form id="blogPostForm">
+          <label for="author">Your Name:</label>
+          <input type="text" id="author" name="author" required>
+
+          <label for="title">Blog Title:</label>
+          <input type="text" id="title" name="title" required>
+
+          <label for="content">Content:</label>
+          <textarea id="content" name="content" rows="6" required></textarea>
+
+          <label for="image">Upload Image (optional):</label>
+          <input type="file" id="image" name="image" accept="image/*">
+
+          <button type="submit" class="submit-btn">🚀 Publish</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Blog Section -->
+    <div class="blog-section">
+      <!-- Dynamic blogs will appear here -->
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+  function openForm() {
+    document.getElementById("blogForm").style.display = "block";
+  }
+
+  function closeForm() {
+    document.getElementById("blogForm").style.display = "none";
+  }
+
+  // Close modal if user clicks outside
+  window.onclick = function(event) {
+    let modal = document.getElementById("blogForm");
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+
+  // Load blogs from localStorage
+  function loadBlogs() {
+    const blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+    blogs.forEach(blog => {
+      addBlogToPage(blog, false);
+    });
+  }
+
+  // Add blog card to page
+  function addBlogToPage(blog, save = true) {
+    const card = document.createElement("div");
+    card.classList.add("blog-card");
+
+    let imgHTML = blog.image 
+      ? `<img src="${blog.image}" alt="Blog Image">` 
+      : `<img src="formation1.jpg" alt="Default Space Image">`;
+
+    card.innerHTML = `
+      ${imgHTML}
+      <div class="blog-content">
+        <h3>${blog.title}</h3>
+        <p class="meta">By <span class="author">${blog.author}</span> | ${blog.date}</p>
+        <p>${blog.content}</p>
+      </div>
+    `;
+
+    document.querySelector(".blog-section").prepend(card);
+
+    // Save blog if needed
+    if (save) {
+      const blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+      blogs.unshift(blog); // add new post at top
+      localStorage.setItem("blogs", JSON.stringify(blogs));
+    }
+  }
+
+  // Convert image to Base64
+  function toBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = err => reject(err);
+    });
+  }
+
+  // Handle form submission
+  document.getElementById("blogPostForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const author = document.getElementById("author").value;
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+    const imageInput = document.getElementById("image");
+
+    const today = new Date();
+    const date = today.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    let image = "";
+    if (imageInput.files.length > 0) {
+      image = await toBase64(imageInput.files[0]); // convert to Base64
+    }
+
+    const newBlog = { author, title, content, date, image };
+
+    addBlogToPage(newBlog);
+
+    document.getElementById("blogPostForm").reset();
+    closeForm();
+  });
+
+  // Load blogs on page start
+  window.onload = loadBlogs;
+  </script>
+</body>
+</html>

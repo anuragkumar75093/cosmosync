@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CosmoSync | Theories About Space</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theories.css">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <header>
+    <div class="logo">COSMOSYNC</div>
+    <nav>
+      <a href="../index.html">HOME</a>
+      <a href="../About us.html">ABOUT US</a>
+      <a href="../login.html">LOGIN</a>
+      <a href="../contact us.html">CONTACT US</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <a href="../index.html" class="back-btn">← Back to Home</a>
+
+    <div class="hero">
+      <h1>THEORIES & VALIDATION</h1>
+      <p>"From imagination to observation — unveiling the secrets of the cosmos."</p>
+    </div>
+
+    <div class="space-section">
+  <p>The concept of the multiverse suggests that our universe may be just one among countless others, each with its own unique properties and laws of physics. Over time, several fascinating theories have been proposed to explain this possibility:</p>
+
+  <h3>Eternal Inflation and Bubble Universes</h3>
+  <p>The theory of eternal inflation suggests that after the Big Bang, inflation never completely stopped. Instead, it continued in different regions, creating "bubble universes" — separate universes that could each have distinct physical constants and even entirely different laws of nature.</p>
+
+  <h3>Many-Worlds Interpretation</h3>
+  <p>According to the many-worlds interpretation of quantum mechanics, every possible outcome of a quantum event actually occurs, each in a separate, branching universe. This leads to an ever-growing collection of parallel realities, where every decision spawns a new universe.</p>
+
+  <h3>Brane Cosmology</h3>
+  <p>Based on string theory, brane cosmology proposes that our universe exists on a three-dimensional "brane" within a higher-dimensional space. Other branes may exist nearby, and collisions between branes could trigger events like the Big Bang, possibly creating new universes.</p>
+
+  <h3>Cyclic Universe Theory</h3>
+  <p>This theory suggests that the universe undergoes endless cycles of expansion and contraction, with each "Big Bang" leading to a new universe. This cyclic nature could mean that universes form repeatedly across cosmic time.</p>
+
+  <h3>Holographic Principle</h3>
+  <p>The holographic principle proposes that all information contained within a volume of space can be described by information encoded on its boundary. Some scientists speculate that our three-dimensional universe might be a holographic projection from a two-dimensional surface.</p>
+
+    </div>
+ <div class="fact-boxes-wrapper">
+      <div class="fact-boxes" id="fact-boxes">
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>FORMATION AND STATE</h3>
+          <p>Invisible mass that binds galaxies together — its nature still remains unknown.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>Wormholes</h3>
+          <p>Theoretical shortcuts through spacetime — like tunnels between distant parts of the universe.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>Cosmic Background</h3>
+          <p>The afterglow of the Big Bang, giving us a glimpse into the universe’s infancy.</p>
+        </div>
+
+<div></div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>Quasars</h3>
+          <p>Extremely luminous and distant objects powered by supermassive black holes at the centers of galaxies.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>Neutron Stars</h3>
+          <p>The remnants of massive stars that exploded as supernovae, extremely dense and compact.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>Black Holes</h3>
+          <p>Regions in space where gravity is so strong that not even light can escape.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>x</h3>
+          <p>Invisible mass that binds galaxies together — its nature still remains unknown.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>y</h3>
+          <p>Theoretical shortcuts through spacetime — like tunnels between distant parts of the universe.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>z</h3>
+          <p>The afterglow of the Big Bang, giving us a glimpse into the universe’s infancy.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>p</h3>
+          <p>Extremely luminous and distant objects powered by supermassive black holes at the centers of galaxies.</p>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-logo">
+               <img src="outer-space.png" alt="Logo">
+            </div>
+          <h3>q</h3>
+          <p>The remnants of massive stars that exploded as supernovae, extremely dense and compact.</p>
+        </div>
+
+         </div>
+    </div>
+
+    <a href="javascript:void(0);" class="next-btn" id="next-btn"><strong>→ MORE CONTENT</strong></a>
+
+  </div>
+
+  <script>
+    let currentIndex = 0;
+    const factBoxes = document.getElementById('fact-boxes');
+    const nextBtn = document.getElementById('next-btn');
+    const totalFactBoxes = factBoxes.children.length;
+    const visibleFactBoxes = 3; // Number of visible fact boxes at once
+    const factBoxWidth = 270; // Fact box width + gap (adjust as necessary)
+
+    nextBtn.addEventListener('click', function() {
+      // Move to the next set of 3 fact boxes
+      currentIndex += visibleFactBoxes;
+
+      // If we exceed the total number of boxes, loop back to the start
+      if (currentIndex >= totalFactBoxes) {
+        currentIndex = 0;
+      }
+
+      // Adjust the translateX to show the correct 3 fact boxes
+      factBoxes.style.transform = `translateX(-${currentIndex * factBoxWidth}px)`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #000;
+  color: #fff;
+  background-image: url('space-time-complex.png'); /* Use a visual with stars, warp effects, or grids */
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 0;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  color: #ff6f61; 
+}
+
+nav a {
+  font-family: 'Orbitron', sans-serif;
+  margin-left: 20px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 12px;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #fff;
+  border-bottom: 2px solid #ff6f61;
+  padding-bottom: 2px;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 30px;
+  background: #ff6f61;
+  padding: 10px 20px;
+  border-radius: 20px;
+  color: #000;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.back-btn:hover {
+  background: #fff;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeIn 2s ease;
+}
+
+.hero h1 {
+  font-size: 48px;
+  color: #ff6f61;
+  margin-bottom: 10px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #ccc;
+  max-width: 700px;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+.space-section p {
+  font-size: 18px;
+  line-height: 1.6;
+  color:#a3a3a3;
+  margin-bottom: 20px;
+  animation: fadeUp 1.5s ease forwards;
+}
+
+.space-section h3 {
+ font-family: 'Orbitron', sans-serif;
+ color:#ccc;
+}
+
+      .fact-boxes-wrapper {
+      display: flex;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .fact-boxes {
+      display: flex;
+      gap:20px;
+      transition: transform 0.5s ease;
+    }
+
+   
+    .fact-box {
+      flex: 0 0 250px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      transition: 0.3s;
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
+    .fact-logo {
+      margin-bottom: 15px;
+    }
+
+    .fact-logo img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px;
+    }
+
+    .fact-box:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .fact-box h3 {
+      color: #ff6f61;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+     .next-btn {
+      display: inline-block;
+      background-color: #ff6f61;
+      color: #000;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 20px;
+      margin-top: 20px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .next-btn:hover {
+      background-color: #fff;
+    }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero p, .space-section p {
+    font-size: 16px;
+  }
+        nav a {
+          margin-left: 15px;
+          font-size: 11px;
+        }
+  .fact-boxes-wrapper {
+        overflow: visible;
+        justify-content: center;
+      }
+
+      .fact-boxes {
+        flex-direction: column;
+        align-items: center;
+        transform: none !important; /* Remove any shifting */
+      }
+
+      .fact-box {
+        flex: none;
+        width: 90%;
+        max-width: 400px;
+      }
+
+      .next-btn {
+        display: none; /* Hide button because scrolling is not needed */
+      }
+
+}
